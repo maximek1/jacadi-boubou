@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# macOS build
+macos-app/venv/
+macos-app/build/
+macos-app/dist/
+
+# Generated outputs
+images-processed/
+input_resized/
+*_resized/
+*_processed/
+
+# Transfers
+*.zip
