@@ -54,7 +54,17 @@ echo "== signing (every Mach-O, then frameworks, then the app) =="
 find "$APP" -type f \( -name "*.so" -o -name "*.dylib" \) -print0 |
   while IFS= read -r -d '' f; do codesign --force -s - "$f" || echo "FAILED: $f"; done
 find "$APP" -depth -name "*.framework" -print0 |
-  while IFS= read -r -d '' fw; do codesign --force -s - "$fw" || echo "FAILED: $fw"; done
+  while IFS= read -r -d '' fw; do
+    if codesign --force -s - "$fw" 2>/dev/null; then continue; fi
+    # stale Info.plist seal -> strip and sign the inner Mach-O directly
+    codesign --remove-signature "$fw" 2>/dev/null || true
+    find "$fw" -type f -print0 |
+      while IFS= read -r -d '' f; do
+        if file "$f" | grep -q Mach-O; then
+          codesign --force -s - "$f" || echo "FAILED: $f"
+        fi
+      done
+  done
 codesign --force -s - "$APP" || echo "FAILED: app"
 
 codesign --verify "$APP" && echo "signature ok"
