@@ -18,5 +18,14 @@ input_resized/
 *_resized/
 *_processed/
 
+# Images (data, not code)
+input/
+macos-app/input/
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.avif
+
 # Transfers
 *.zip
