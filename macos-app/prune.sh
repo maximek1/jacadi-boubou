@@ -51,8 +51,14 @@ du -sh "$APP"
 du -sm "$APP"/Contents/Resources/lib/python*/[A-Za-z]* 2>/dev/null | sort -rn | head -12
 
 echo "== signing (every Mach-O, then frameworks, then the app) =="
-find "$APP" -type f \( -name "*.so" -o -name "*.dylib" \) -print0 |
-  while IFS= read -r -d '' f; do codesign --force -s - "$f" || echo "FAILED: $f"; done
+# any Mach-O file, whatever its name: .so/.dylib but also Contents/MacOS/*
+find "$APP" -type f -print0 |
+  while IFS= read -r -d '' f; do
+    case "$f" in *.framework/*) continue ;; esac
+    if file "$f" | grep -q Mach-O; then
+      codesign --force -s - "$f" || echo "FAILED: $f"
+    fi
+  done
 find "$APP" -depth -name "*.framework" -print0 |
   while IFS= read -r -d '' fw; do
     if codesign --force -s - "$fw" 2>/dev/null; then continue; fi
