@@ -4,17 +4,9 @@
 
 ```bash
 cd ~/path/to/macos-app
-rm -rf venv dist build
-
-# complete Python (only needed once; skip if already installed)
-#   python.org installer: https://www.python.org/downloads/
-#   then run: /Applications/Python\ 3.13/Install\ Certificates.command
-
-python3.13 -m venv venv      # or: python3 -m venv venv
-./venv/bin/pip install -U pip setuptools wheel
+python3 -m venv venv
 ./venv/bin/pip install -U pillow numpy py2app PySide6
-
-./venv/bin/python setup.py py2app
+./venv/bin/python build.py py2app
 ./prune.sh                   # strips unused Qt modules, ~1.4 GB -> ~200 MB, re-signs
 open "dist/Resize 4x5.app"
 ```
