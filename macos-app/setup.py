@@ -12,15 +12,8 @@ OPTIONS = {
     "packages": ["PIL", "numpy", "PySide6"],
     # ensure stdlib C extensions make it into the bundle:
     "includes": ["math"],
-    # After building, PRUNE unused Qt modules (the app uses only
-    # QtCore/QtGui/QtWidgets) BEFORE signing:
-    #   APP="dist/Resize 4x5.app"
-    #   find "$APP" -depth -name "*.framework" -exec codesign --remove-signature {} \; 2>/dev/null
-    #   rm -rf "$APP"/Contents/Resources/lib/python*/PySide6/Qt{WebEngine,Quick,QuickWidgets,QuickControls2,Qml,QmlModels,QmlCompiler,WebChannel,WebSockets,Network,NetworkAuth,Multimedia,MultimediaWidgets,Pdf,PdfWidgets,Positioning,Location,3D*,Charts,DataVisualization,Designer,Help,PrintSupport,RemoteObjects,Sensors,SerialPort,Sql,StateMachine,Svg,Test,TextToSpeech,Uix,VirtualKeyboard,Web}* 2>/dev/null
-    #   codesign --force --deep -s - "$APP"
-    # py2app's built-in codesign chokes on PySide6 frameworks; sign manually:
-    #   codesign --deep -s - "dist/Resize 4x5.app"
-    "codesign_identity": None,
+    # No signing here: this py2app has no codesign_identity option.
+    # prune.sh prunes unused Qt modules and signs manually afterwards.
 }
 if Path("app.icns").exists():
     OPTIONS["iconfile"] = "app.icns"
