@@ -22,6 +22,35 @@ from PIL import Image
 TOUCH = 10  # margin in px below which the content counts as "touching" the edge
 
 
+def is_textured(img: Image.Image, threshold: int) -> bool:
+    """True when the border background is non-uniform (lifestyle shots
+    on snow, fabric, etc.): a flat fill would visibly seam, so the
+    right transform is crop, never pad."""
+    a = np.asarray(img)
+    border = np.concatenate([
+        a[:4].reshape(-1, 3), a[-4:].reshape(-1, 3),
+        a[:, :4].reshape(-1, 3), a[:, -4:].reshape(-1, 3),
+    ])
+    light = border[border.mean(axis=1) >= threshold]
+    if len(light) < 256:
+        return True  # no uniform background to sample -> don't pad
+    luma = light.mean(axis=1)
+    return float(np.percentile(luma, 90) - np.percentile(luma, 10)) >= 4.0
+
+
+def classify_image(img: Image.Image, threshold: int, touch: int):
+    """Full-image classification: textured backgrounds force crop."""
+    gray = np.asarray(img.convert("L")).astype(np.int16)
+    mask = gray < threshold
+    if is_textured(img, threshold):
+        ys, xs = np.where(mask)
+        if len(xs) == 0:
+            return "empty", None
+        return "crop", (int(xs.min()), int(xs.max()),
+                        int(ys.min()), int(ys.max()))
+    return classify(mask, touch)
+
+
 def classify(mask: np.ndarray, touch: int):
     """Return (mode, detail) from a content mask (True = garment)."""
     ys, xs = np.where(mask)
@@ -39,8 +68,13 @@ def classify(mask: np.ndarray, touch: int):
     return "pad-both", (x0, x1, y0, y1)
 
 
-def crop_window(x0: int, x1: int, width: int, target_w: int):
-    """1120-wide window centered on content, clamped to the image."""
+def crop_window(x0: int, x1: int, width: int, target_w: int, colsum=None):
+    """4:5 window keeping the most content; falls back to bbox-centered."""
+    if colsum is not None and width > target_w and len(colsum) == width:
+        csum = np.concatenate([[0], np.cumsum(colsum)])
+        scores = csum[target_w:] - csum[:-target_w]
+        left = int(np.argmax(scores))
+        return left, left + target_w
     cx = (x0 + x1) // 2
     left = min(max(cx - target_w // 2, 0), width - target_w)
     return left, left + target_w
@@ -71,7 +105,9 @@ def process(img: Image.Image, mode: str, bbox, threshold: int):
         # crop branch: too wide for 4:5 (or explicitly cropping)
         target_w = round(h * 4 / 5)
         if mode == "crop" and bbox:
-            left, right = crop_window(bbox[0], bbox[1], w, target_w)
+            gray = np.asarray(img.convert("L")).astype(np.int16)
+            colsum = (gray < threshold).sum(axis=0)
+            left, right = crop_window(bbox[0], bbox[1], w, target_w, colsum)
         else:  # centered
             left = (w - target_w) // 2
             right = left + target_w
@@ -109,9 +145,7 @@ def process_folder(src: Path, out: Path, args) -> int:
     failures = 0
     for p in files:
         img = Image.open(p).convert("RGB")
-        gray = np.asarray(img.convert("L")).astype(np.int16)
-        mask = gray < args.threshold
-        mode, bbox = classify(mask, args.touch)
+        mode, bbox = classify_image(img, args.threshold, args.touch)
         if mode == "empty":
             print(f"{p}: EMPTY (no content found) - skipped")
             failures += 1

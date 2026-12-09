@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from resize_4_5 import TOUCH, classify, process, process_folder, clear_dir
+from resize_4_5 import TOUCH, classify, classify_image, process, process_folder, clear_dir
 
 EXTS = {".jpg", ".jpeg", ".png", ".webp", ".avif"}
 THUMB = 160
@@ -39,12 +39,12 @@ def scan_folder(src: Path):
 
 
 def classify_file(path: Path, threshold: int, touch: int):
-    """Return (mode, info) for one file; info describes the target size."""
+    """Return (mode, info) for one file; info shows the real target size."""
     img = Image.open(path).convert("RGB")
-    gray = np.asarray(img.convert("L")).astype(np.int16)
-    mode, _ = classify(gray < threshold, touch)
-    info = ("crop -> 1120x1400" if mode == "crop" else "pad -> 1400x1750")
-    return mode, info
+    mode, _ = classify_image(img, threshold, touch)
+    w, h = img.size
+    tw, th = (round(h * 4 / 5), h) if mode == "crop" else (w, round(w * 5 / 4))
+    return mode, f"{mode} -> {tw}x{th}"
 
 
 class Loader(QThread):
@@ -73,7 +73,7 @@ class Loader(QThread):
                                  f"{img.width}×{img.height}")
             except Exception:
                 self.loaded.emit(p, "empty", "unreadable", None, "")
-        self.done.emit()
+            self.done.emit()
 
 
 class Item(QFrame):
@@ -135,8 +135,7 @@ class Item(QFrame):
         if self.override:
             # preview the actual result of the forced mode
             img = Image.open(self.path).convert("RGB")
-            gray = np.asarray(img.convert("L")).astype(np.int16)
-            _, bbox = classify(gray < 235, TOUCH)
+            _, bbox = classify_image(img, 235, TOUCH)
             result, _ = process(img, self.override, bbox, 235)
             thumb = result.copy()
             thumb.thumbnail((THUMB, THUMB))
@@ -159,13 +158,18 @@ class Item(QFrame):
         if self.override:
             color = self.AMBER
 
-        base = ("Skipped" if bad else
-                {"crop": "Crop", "pad-up": "Pad-up",
-                 "pad-down": "Pad-down", "pad-both": "Pad-both"}[self.mode])
+        if bad:
+            base, target = "Skipped", None
+        else:
+            base = {"crop": "Crop", "pad-up": "Pad-up",
+                    "pad-down": "Pad-down", "pad-both": "Pad-both"}[self.mode]
+            dw, dh = (int(v) for v in self.dims_text.split("×"))
+            target = (f"{round(dh * 4 / 5)}×{dh}" if self.mode == "crop"
+                      else f"{dw}×{round(dw * 5 / 4)}")
         self.verdict.setText(base + (" (manual)" if self.override else ""))
         self.verdict.setStyleSheet(f"color:{color}; font-weight:bold;")
-        target = "1120×1400" if self.mode == "crop" else "1400×1750"
-        self.dims_label.setText(f"{self.dims_text} → {target}")
+        if target:
+            self.dims_label.setText(f"{self.dims_text} → {target}")
 
         border = "#b00020" if bad else "#555555" if dark else "#dddddd"
         bg = "#2e2e2e" if dark else "#fafafa"
@@ -207,9 +211,7 @@ class Worker(QThread):
         for i, item in enumerate(self.items):
             try:
                 img = Image.open(item.path).convert("RGB")
-                gray = np.asarray(img.convert("L")).astype(np.int16)
-                mask = gray < self.threshold
-                mode, bbox = classify(mask, self.touch)
+                mode, bbox = classify_image(img, self.threshold, self.touch)
                 effective = item.override or mode
                 if effective != "empty":
                     result, _ = process(img, effective, bbox, self.threshold)
