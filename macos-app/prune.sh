@@ -9,9 +9,9 @@ APP="dist/Resize 4x5.app"
 echo "== pruning =="
 PYSIDE=$(ls -d "$APP"/Contents/Resources/lib/python*/PySide6 2>/dev/null | head -1)
 if [ -n "$PYSIDE" ]; then
-  # Qt frameworks: keep only Core/Gui/Widgets
+  # Qt frameworks: keep only Core/Gui/Widgets (+DBus, a hard QtGui dep on macOS)
   find "$PYSIDE" -depth -name "Qt*.framework" |
-    grep -Ev '/Qt(Core|Gui|Widgets)\.framework$' |
+    grep -Ev '/Qt(Core|Gui|Widgets|DBus)\.framework$' |
     while read -r fw; do rm -rf "$fw"; done
   # per-module bindings: keep only the three used + shiboken
   find "$PYSIDE" -maxdepth 1 -name "*.so" |
