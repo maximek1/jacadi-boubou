@@ -1,0 +1,303 @@
+-------------------------------------
+Translated Report (Full Report Below)
+-------------------------------------
+Process:             Resize 4x5 [5322]
+Path:                /Users/USER/Downloads/*/Resize 4x5.app/Contents/MacOS/Resize 4x5
+Identifier:          org.pythonmac.unspecified.Resize4x5
+Version:             0.0.0 (0.0.0)
+Code Type:           ARM-64 (Native)
+Role:                Background
+Parent Process:      launchd [1]
+Coalition:           org.pythonmac.unspecified.Resize4x5 [2346]
+User ID:             503
+
+Date/Time:           2026-12-09 18:28:46.8038 +0100
+Launch Time:         2026-12-09 18:28:41.1740 +0100
+Hardware Model:      Mac14,10
+OS Version:          macOS 26.6.2 (25G83)
+Release Type:        User
+
+Crash Reporter Key:  EE0207DD-FC8F-61C8-D76A-FDFA2F4C645E
+Incident Identifier: A51F66B8-F31B-4407-B71A-B5E7ECE3A3E7
+
+Time Awake Since Boot: 4200 seconds
+
+System Integrity Protection: enabled
+
+Triggered by Thread: 0, Dispatch Queue: com.apple.main-thread
+
+Exception Type:    EXC_BAD_ACCESS (SIGKILL (Code Signature Invalid))
+Exception Subtype: UNKNOWN_0x32 at 0x00000001050bc000
+Exception Codes:   0x0000000000000032, 0x00000001050bc000
+
+Termination Reason:  Namespace CODESIGNING, Code 2, Invalid Page
+
+
+VM Region Info: 0x1050bc000 is in 0x1050a8000-0x1050d4000;  bytes after start: 81920  bytes before end: 98303
+      REGION TYPE                    START - END         [ VSIZE] PRT/MAX SHRMOD  REGION DETAIL
+      VM_ALLOCATE                 1050a4000-1050a8000    [   16K] rw-/rwx SM=PRV  
+--->  mapped file                 1050a8000-1050d4000    [  176K] r--/rwx SM=COW  Object_id=69996d8b
+      GAP OF 0x74000 BYTES
+      mapped file                 105148000-1051b4000    [  432K] ---/--- SM=COW  Object_id=719251c9
+
+Thread 0 Crashed::  Dispatch queue: com.apple.main-thread
+0   dyld                          	       0x186992904 mach_o::UnsafeHeader::forEachLoadCommand(void (load_command const*, bool&) block_pointer) const + 48
+1   dyld                          	       0x186995bac mach_o::UnsafeHeader::forEachSegment(void (mach_o::UnsafeHeader::SegmentInfo const&, bool&) block_pointer) const + 124
+2   dyld                          	       0x186994e58 mach_o::UnsafeHeader::preferredLoadAddress() const + 124
+3   dyld                          	       0x18693eabc dyld4::JustInTimeLoader::withRegions(dyld3::MachOFile const*, void (dyld3::Array<dyld4::Loader::Region> const&) block_pointer) + 52
+4   dyld                          	       0x18693f378 dyld4::JustInTimeLoader::makeJustInTimeLoaderDisk(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, bool, unsigned int, mach_o::Layout const*) + 1152
+5   dyld                          	       0x186940bc4 dyld4::Loader::makeDiskLoader(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, bool, unsigned int, mach_o::Layout const*) + 176
+6   dyld                          	       0x186942764 invocation function for block in dyld4::Loader::getLoader(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&) + 3136
+7   dyld                          	       0x1869412e4 dyld4::Loader::forEachResolvedAtPathVar(dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, dyld4::ProcessConfig::PathOverrides::Type, bool&, void (char const*, dyld4::ProcessConfig::PathOverrides::Type, bool&) block_pointer) + 756
+8   dyld                          	       0x186920014 dyld4::ProcessConfig::PathOverrides::forEachPathVariant(char const*, mach_o::Platform, bool, bool, bool&, void (char const*, dyld4::ProcessConfig::PathOverrides::Type, bool&) block_pointer) const + 1816
+9   dyld                          	       0x186940e2c dyld4::Loader::forEachPath(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, void (char const*, dyld4::ProcessConfig::PathOverrides::Type, bool&) block_pointer) + 260
+10  dyld                          	       0x186941720 dyld4::Loader::getLoader(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&) + 1020
+11  dyld                          	       0x186914c0c dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const::'lambda'()::operator()() const + 308
+12  dyld                          	       0x186914a6c void dyld4::RuntimeLocks::withLoadersWriteLockAndProtectedStack<dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const::'lambda'()>(dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const::'lambda'())::'lambda'()::operator()() const + 184
+13  dyld                          	       0x186913cd8 dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const + 796
+14  dyld                          	       0x186908004 dyld4::APIs::dlopen_from(char const*, int, void*) + 1116
+15  dyld                          	       0x186907b04 dyld4::APIs::dlopen(char const*, int) + 120
+16  Python                        	       0x1084647d8 0x1080f8000 + 3590104
+17  Python                        	       0x1083b98b4 0x1080f8000 + 2889908
+18  Python                        	       0x108340ca8 0x1080f8000 + 2395304
+19  Python                        	       0x108328b0c _PyEval_EvalFrameDefault + 168
+20  Python                        	       0x1083255f4 0x1080f8000 + 2282996
+21  Python                        	       0x108186404 0x1080f8000 + 582660
+22  Python                        	       0x10818b180 0x1080f8000 + 602496
+23  Python                        	       0x10818afec PyObject_CallMethodObjArgs + 116
+24  Python                        	       0x1083b4730 0x1080f8000 + 2869040
+25  Python                        	       0x1083b4440 PyImport_ImportModuleLevelObject + 3688
+26  Python                        	       0x10834e638 _PyEval_ImportName + 156
+27  Python                        	       0x108334ec4 0x1080f8000 + 2346692
+28  Python                        	       0x108328b0c _PyEval_EvalFrameDefault + 168
+29  Python                        	       0x1083255f4 0x1080f8000 + 2282996
+30  Python                        	       0x108186404 0x1080f8000 + 582660
+31  Python                        	       0x10818b180 0x1080f8000 + 602496
+32  Python                        	       0x10818afec PyObject_CallMethodObjArgs + 116
+33  Python                        	       0x1083b4730 0x1080f8000 + 2869040
+34  Python                        	       0x1083b4440 PyImport_ImportModuleLevelObject + 3688
+35  Python                        	       0x10831d908 0x1080f8000 + 2251016
+36  Python                        	       0x108188814 PyObject_CallFunction + 324
+37  Python                        	       0x1083b2b5c PyImport_Import + 372
+38  Python                        	       0x108425ea8 0x1080f8000 + 3333800
+39  Python                        	       0x10841fd0c Py_InitializeFromConfig + 1744
+40  Python                        	       0x108427d40 Py_InitializeEx + 280
+41  Resize 4x5                    	       0x104ebc444 0x104eb8000 + 17476
+42  Resize 4x5                    	       0x104eba770 main + 276
+43  dyld                          	       0x18691c4e4 start + 6992
+
+Thread 1:
+
+Thread 2:
+
+
+Thread 0 crashed with ARM Thread State (64-bit):
+    x0: 0x00000001050bc000   x1: 0x000000016af41b08   x2: 0x0000000000000001   x3: 0x0000000000040002
+    x4: 0x0000000000000003   x5: 0x0000000000000000   x6: 0x0000000000000000   x7: 0x0000000000000000
+    x8: 0x000000016af41b58   x9: 0x000000016af41b18  x10: 0x00000001f4d8f888  x11: 0x0000000000000043
+   x12: 0x000000000000003d  x13: 0x0000000000000032  x14: 0x00000001f4d8f1f8  x15: 0x0000000080237ffb
+   x16: 0x0000000186995d50  x17: 0x6ae100016af41b08  x18: 0x0000000000000000  x19: 0x000000016af41b58
+   x20: 0x00000001050bc000  x21: 0x000000016af41b08  x22: 0x000000016af431b8  x23: 0x0000000000000000
+   x24: 0x0000000000000000  x25: 0x00000001050a8000  x26: 0x00000001073aac10  x27: 0x00000001050bc000
+   x28: 0x0000000000000001   fp: 0x000000016af41af0   lr: 0x0000000186995bac
+    sp: 0x000000016af41a70   pc: 0x0000000186992904 cpsr: 0x00001000
+   far: 0x00000001050bc000  esr: 0x92000007 (Data Abort) byte read Translation fault
+
+Binary Images:
+       0x104eb8000 -        0x104ebffff org.pythonmac.unspecified.Resize4x5 (0.0.0) <d5ee2e14-facf-3139-81ef-4b184d60313f> /Users/USER/Downloads/*/Resize 4x5.app/Contents/MacOS/Resize 4x5
+       0x1080f8000 -        0x10863bfff org.python.python (3.15.3) <ba125e91-b08a-3c02-921b-8a4a605844ae> /Users/USER/Downloads/*/Resize 4x5.app/Contents/Frameworks/Python.framework/Versions/3.15/Python
+       0x1868fc000 -        0x1869af4ff dyld (*) <74e52480-c2bd-3c8d-812d-95fe2b74a096> /usr/lib/dyld
+               0x0 - 0xffffffffffffffff ??? (*) <00000000-0000-0000-0000-000000000000> ???
+
+External Modification Summary:
+  Calls made by other processes targeting this process:
+    task_for_pid: 0
+    thread_create: 0
+    thread_set_state: 0
+  Calls made by this process:
+    task_for_pid: 0
+    thread_create: 0
+    thread_set_state: 0
+  Calls made by all processes on this machine:
+    task_for_pid: 0
+    thread_create: 0
+    thread_set_state: 0
+
+VM Region Summary:
+ReadOnly portion of Libraries: Total=1.1G resident=0K(0%) swapped_out_or_unallocated=1.1G(100%)
+Writable regions: Total=834.2M written=417K(0%) resident=417K(0%) swapped_out=0K(0%) unallocated=833.8M(100%)
+
+                                VIRTUAL   REGION 
+REGION TYPE                        SIZE    COUNT (non-coalesced) 
+===========                     =======  ======= 
+Activity Tracing                   256K        1 
+Kernel Alloc Once                   32K        1 
+MALLOC                           822.2M       23 
+MALLOC guard page                   96K        6 
+STACK GUARD                       56.0M        3 
+Stack                             9264K        3 
+VM_ALLOCATE                       2064K        3 
+__AUTH                            2419K      258 
+__AUTH_CONST                      45.0M      500 
+__CTF                               824        1 
+__DATA                            12.3M      454 
+__DATA_CONST                      25.6M      503 
+__DATA_DIRTY                      3000K      429 
+__FONT_DATA                        2352        1 
+__LINKEDIT                       572.6M        3 
+__OBJC_RO                         79.2M        1 
+__OBJC_RW                         2599K        1 
+__TEXT                           575.1M      519 
+__TPRO_CONST                       128K        2 
+mapped file                       34.1M        4 
+page table in kernel               417K        1 
+shared memory                       80K        4 
+===========                     =======  ======= 
+TOTAL                              2.2G     2721 
+
+
+-----------
+Full Report
+-----------
+
+{"app_name":"Resize 4x5","timestamp":"2026-12-09 18:28:49.00 +0100","app_version":"0.0.0","slice_uuid":"d5ee2e14-facf-3139-81ef-4b184d60313f","build_version":"0.0.0","platform":1,"bundleID":"org.pythonmac.unspecified.Resize4x5","share_with_app_devs":0,"is_first_party":0,"bug_type":"309","os_version":"macOS 26.6.2 (25G83)","roots_installed":0,"name":"Resize 4x5","incident_id":"A51F66B8-F31B-4407-B71A-B5E7ECE3A3E7"}
+{
+  "uptime" : 4200,
+  "procRole" : "Background",
+  "version" : 2,
+  "userID" : 503,
+  "deployVersion" : 210,
+  "modelCode" : "Mac14,10",
+  "coalitionID" : 2346,
+  "osVersion" : {
+    "train" : "macOS 26.6.2",
+    "build" : "25G83",
+    "releaseType" : "User"
+  },
+  "captureTime" : "2026-12-09 18:28:46.8038 +0100",
+  "codeSigningMonitor" : 2,
+  "incident" : "A51F66B8-F31B-4407-B71A-B5E7ECE3A3E7",
+  "pid" : 5322,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2026-12-09 18:28:41.1740 +0100",
+  "procStartAbsTime" : 102983611814,
+  "procExitAbsTime" : 103117649439,
+  "procName" : "Resize 4x5",
+  "procPath" : "\/Users\/USER\/Downloads\/*\/Resize 4x5.app\/Contents\/MacOS\/Resize 4x5",
+  "bundleInfo" : {"CFBundleShortVersionString":"0.0.0","CFBundleVersion":"0.0.0","CFBundleIdentifier":"org.pythonmac.unspecified.Resize4x5"},
+  "storeInfo" : {"deviceIdentifierForVendor":"0D3DF308-ED84-51B3-BFAD-706D2878F998","thirdParty":true},
+  "parentProc" : "launchd",
+  "parentPid" : 1,
+  "coalitionName" : "org.pythonmac.unspecified.Resize4x5",
+  "crashReporterKey" : "EE0207DD-FC8F-61C8-D76A-FDFA2F4C645E",
+  "appleIntelligenceStatus" : {"state":"available"},
+  "developerMode" : 1,
+  "codeSigningID" : "org.pythonmac.unspecified.Resize4x5",
+  "codeSigningTeamID" : "",
+  "codeSigningFlags" : 587203072,
+  "codeSigningValidationCategory" : 0,
+  "codeSigningTrustLevel" : 4294967295,
+  "codeSigningAuxiliaryInfo" : 0,
+  "instructionByteStream" : {"beforePC":"+mcEqfhfBan2Vwap9E8Hqf17CKn9AwKR9QMBqvQDAKrzAwiq\/\/8AOQ==","atPC":"CABAuelZn1Kp3b9yHwEJa+AAAFTJWZ9Sqd2\/ch8BCWshBQBUiQOAUg=="},
+  "bootSessionUUID" : "8821DE3C-169C-4A72-96F6-FAD6434011FC",
+  "sip" : "enabled",
+  "vmRegionInfo" : "0x1050bc000 is in 0x1050a8000-0x1050d4000;  bytes after start: 81920  bytes before end: 98303\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      VM_ALLOCATE                 1050a4000-1050a8000    [   16K] rw-\/rwx SM=PRV  \n--->  mapped file                 1050a8000-1050d4000    [  176K] r--\/rwx SM=COW  Object_id=69996d8b\n      GAP OF 0x74000 BYTES\n      mapped file                 105148000-1051b4000    [  432K] ---\/--- SM=COW  Object_id=719251c9",
+  "exception" : {"codes":"0x0000000000000032, 0x00000001050bc000","rawCodes":[50,4379623424],"type":"EXC_BAD_ACCESS","signal":"SIGKILL (Code Signature Invalid)","subtype":"UNKNOWN_0x32 at 0x00000001050bc000"},
+  "termination" : {"flags":0,"code":2,"namespace":"CODESIGNING","indicator":"Invalid Page"},
+  "vmregioninfo" : "0x1050bc000 is in 0x1050a8000-0x1050d4000;  bytes after start: 81920  bytes before end: 98303\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      VM_ALLOCATE                 1050a4000-1050a8000    [   16K] rw-\/rwx SM=PRV  \n--->  mapped file                 1050a8000-1050d4000    [  176K] r--\/rwx SM=COW  Object_id=69996d8b\n      GAP OF 0x74000 BYTES\n      mapped file                 105148000-1051b4000    [  432K] ---\/--- SM=COW  Object_id=719251c9",
+  "extMods" : {"caller":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"system":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"targeted":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"warnings":0},
+  "faultingThread" : 0,
+  "threads" : [{"triggered":true,"id":98995,"threadState":{"x":[{"value":4379623424},{"value":6089349896},{"value":1},{"value":262146},{"value":3},{"value":0},{"value":0},{"value":0},{"value":6089349976},{"value":6089349912},{"value":8402827400,"symbolLocation":0,"symbol":"__block_descriptor_tmp.371"},{"value":67},{"value":61},{"value":50},{"value":8402825720,"symbolLocation":0,"symbol":"__block_descriptor_tmp"},{"value":2149810171},{"value":6553165136,"symbolLocation":0,"symbol":"invocation function for block in mach_o::UnsafeHeader::forEachSegment(void (mach_o::UnsafeHeader::SegmentInfo const&, bool&) block_pointer) const"},{"value":7701436843869608712},{"value":0},{"value":6089349976},{"value":4379623424},{"value":6089349896},{"value":6089355704},{"value":0},{"value":0},{"value":4379541504},{"value":4416252944},{"value":4379623424},{"value":1}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6553164716},"cpsr":{"value":4096},"fp":{"value":6089349872},"sp":{"value":6089349744},"esr":{"value":2449473543,"description":"(Data Abort) byte read Translation fault"},"pc":{"value":6553151748,"matchesCrashFrame":1},"far":{"value":4379623424}},"queue":"com.apple.main-thread","frames":[{"imageOffset":616708,"symbol":"mach_o::UnsafeHeader::forEachLoadCommand(void (load_command const*, bool&) block_pointer) const","symbolLocation":48,"imageIndex":2},{"imageOffset":629676,"symbol":"mach_o::UnsafeHeader::forEachSegment(void (mach_o::UnsafeHeader::SegmentInfo const&, bool&) block_pointer) const","symbolLocation":124,"imageIndex":2},{"imageOffset":626264,"symbol":"mach_o::UnsafeHeader::preferredLoadAddress() const","symbolLocation":124,"imageIndex":2},{"imageOffset":273084,"symbol":"dyld4::JustInTimeLoader::withRegions(dyld3::MachOFile const*, void (dyld3::Array<dyld4::Loader::Region> const&) block_pointer)","symbolLocation":52,"imageIndex":2},{"imageOffset":275320,"symbol":"dyld4::JustInTimeLoader::makeJustInTimeLoaderDisk(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, bool, unsigned int, mach_o::Layout const*)","symbolLocation":1152,"imageIndex":2},{"imageOffset":281540,"symbol":"dyld4::Loader::makeDiskLoader(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, bool, unsigned int, mach_o::Layout const*)","symbolLocation":176,"imageIndex":2},{"imageOffset":288612,"symbol":"invocation function for block in dyld4::Loader::getLoader(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&)","symbolLocation":3136,"imageIndex":2},{"imageOffset":283364,"symbol":"dyld4::Loader::forEachResolvedAtPathVar(dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, dyld4::ProcessConfig::PathOverrides::Type, bool&, void (char const*, dyld4::ProcessConfig::PathOverrides::Type, bool&) block_pointer)","symbolLocation":756,"imageIndex":2},{"imageOffset":147476,"symbol":"dyld4::ProcessConfig::PathOverrides::forEachPathVariant(char const*, mach_o::Platform, bool, bool, bool&, void (char const*, dyld4::ProcessConfig::PathOverrides::Type, bool&) block_pointer) const","symbolLocation":1816,"imageIndex":2},{"imageOffset":282156,"symbol":"dyld4::Loader::forEachPath(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&, void (char const*, dyld4::ProcessConfig::PathOverrides::Type, bool&) block_pointer)","symbolLocation":260,"imageIndex":2},{"imageOffset":284448,"symbol":"dyld4::Loader::getLoader(Diagnostics&, dyld4::RuntimeState&, char const*, dyld4::Loader::LoadOptions const&)","symbolLocation":1020,"imageIndex":2},{"imageOffset":101388,"symbol":"dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const::'lambda'()::operator()() const","symbolLocation":308,"imageIndex":2},{"imageOffset":100972,"symbol":"void dyld4::RuntimeLocks::withLoadersWriteLockAndProtectedStack<dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const::'lambda'()>(dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const::'lambda'())::'lambda'()::operator()() const","symbolLocation":184,"imageIndex":2},{"imageOffset":97496,"symbol":"dyld4::APIs::dlopen_from(char const*, int, void*)::$_0::operator()() const","symbolLocation":796,"imageIndex":2},{"imageOffset":49156,"symbol":"dyld4::APIs::dlopen_from(char const*, int, void*)","symbolLocation":1116,"imageIndex":2},{"imageOffset":47876,"symbol":"dyld4::APIs::dlopen(char const*, int)","symbolLocation":120,"imageIndex":2},{"imageOffset":3590104,"imageIndex":1},{"imageOffset":2889908,"imageIndex":1},{"imageOffset":2395304,"imageIndex":1},{"imageOffset":2296588,"symbol":"_PyEval_EvalFrameDefault","symbolLocation":168,"imageIndex":1},{"imageOffset":2282996,"imageIndex":1},{"imageOffset":582660,"imageIndex":1},{"imageOffset":602496,"imageIndex":1},{"imageOffset":602092,"symbol":"PyObject_CallMethodObjArgs","symbolLocation":116,"imageIndex":1},{"imageOffset":2869040,"imageIndex":1},{"imageOffset":2868288,"symbol":"PyImport_ImportModuleLevelObject","symbolLocation":3688,"imageIndex":1},{"imageOffset":2451000,"symbol":"_PyEval_ImportName","symbolLocation":156,"imageIndex":1},{"imageOffset":2346692,"imageIndex":1},{"imageOffset":2296588,"symbol":"_PyEval_EvalFrameDefault","symbolLocation":168,"imageIndex":1},{"imageOffset":2282996,"imageIndex":1},{"imageOffset":582660,"imageIndex":1},{"imageOffset":602496,"imageIndex":1},{"imageOffset":602092,"symbol":"PyObject_CallMethodObjArgs","symbolLocation":116,"imageIndex":1},{"imageOffset":2869040,"imageIndex":1},{"imageOffset":2868288,"symbol":"PyImport_ImportModuleLevelObject","symbolLocation":3688,"imageIndex":1},{"imageOffset":2251016,"imageIndex":1},{"imageOffset":591892,"symbol":"PyObject_CallFunction","symbolLocation":324,"imageIndex":1},{"imageOffset":2861916,"symbol":"PyImport_Import","symbolLocation":372,"imageIndex":1},{"imageOffset":3333800,"imageIndex":1},{"imageOffset":3308812,"symbol":"Py_InitializeFromConfig","symbolLocation":1744,"imageIndex":1},{"imageOffset":3341632,"symbol":"Py_InitializeEx","symbolLocation":280,"imageIndex":1},{"imageOffset":17476,"imageIndex":0},{"imageOffset":10096,"symbol":"main","symbolLocation":276,"imageIndex":0},{"imageOffset":132324,"symbol":"start","symbolLocation":6992,"imageIndex":2}]},{"id":99302,"frames":[],"threadState":{"x":[{"value":6089928704},{"value":4099},{"value":6089392128},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":4096},"fp":{"value":0},"sp":{"value":6089928704},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6556625928},"far":{"value":0}}},{"id":99303,"frames":[],"threadState":{"x":[{"value":6090502144},{"value":4867},{"value":6089965568},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":4096},"fp":{"value":0},"sp":{"value":6090502144},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6556625928},"far":{"value":0}}}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4377509888,
+    "CFBundleShortVersionString" : "0.0.0",
+    "CFBundleIdentifier" : "org.pythonmac.unspecified.Resize4x5",
+    "size" : 32768,
+    "uuid" : "d5ee2e14-facf-3139-81ef-4b184d60313f",
+    "path" : "\/Users\/USER\/Downloads\/*\/Resize 4x5.app\/Contents\/MacOS\/Resize 4x5",
+    "name" : "Resize 4x5",
+    "CFBundleVersion" : "0.0.0"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4430200832,
+    "CFBundleShortVersionString" : "3.15.3",
+    "CFBundleIdentifier" : "org.python.python",
+    "size" : 5521408,
+    "uuid" : "ba125e91-b08a-3c02-921b-8a4a605844ae",
+    "path" : "\/Users\/USER\/Downloads\/*\/Resize 4x5.app\/Contents\/Frameworks\/Python.framework\/Versions\/3.15\/Python",
+    "name" : "Python",
+    "CFBundleVersion" : "3.15.3"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6552535040,
+    "size" : 734464,
+    "uuid" : "74e52480-c2bd-3c8d-812d-95fe2b74a096",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  }
+],
+  "sharedCache" : {
+  "base" : 6551404544,
+  "size" : 6010847232,
+  "uuid" : "f2e86c53-6052-388b-ba71-5a0c9b569413"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=1.1G resident=0K(0%) swapped_out_or_unallocated=1.1G(100%)\nWritable regions: Total=834.2M written=417K(0%) resident=417K(0%) swapped_out=0K(0%) unallocated=833.8M(100%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nActivity Tracing                   256K        1 \nKernel Alloc Once                   32K        1 \nMALLOC                           822.2M       23 \nMALLOC guard page                   96K        6 \nSTACK GUARD                       56.0M        3 \nStack                             9264K        3 \nVM_ALLOCATE                       2064K        3 \n__AUTH                            2419K      258 \n__AUTH_CONST                      45.0M      500 \n__CTF                               824        1 \n__DATA                            12.3M      454 \n__DATA_CONST                      25.6M      503 \n__DATA_DIRTY                      3000K      429 \n__FONT_DATA                        2352        1 \n__LINKEDIT                       572.6M        3 \n__OBJC_RO                         79.2M        1 \n__OBJC_RW                         2599K        1 \n__TEXT                           575.1M      519 \n__TPRO_CONST                       128K        2 \nmapped file                       34.1M        4 \npage table in kernel               417K        1 \nshared memory                       80K        4 \n===========                     =======  ======= \nTOTAL                              2.2G     2721 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "com.apple.main-thread"
+  }
+},
+  "logWritingSignature" : "263e1cd2289b26165580e2db7e0a06a59f714546",
+  "bug_type" : "309",
+  "roots_installed" : 0,
+  "trmStatus" : 1,
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "68095e8ecb2a9d1eaa8463c9",
+      "factorPackIds" : [
+        "68bf4eacb556ea03e19aed49"
+      ],
+      "deploymentId" : 240000008
+    },
+    {
+      "rolloutId" : "5f72dc58705eff005a46b3a9",
+      "factorPackIds" : [
+
+      ],
+      "deploymentId" : 240000015
+    }
+  ],
+  "experiments" : [
+
+  ]
+}
+}
+
+Model: Mac14,10, BootROM 18000.161.10, proc 12:8:4:0 processors, 16 GB, SMC 
+Graphics: Apple M2 Pro, Apple M2 Pro, Built-In
+Display: Color LCD, 3456 x 2234 Retina, Main, MirrorOff, Online
+Memory Module: LPDDR5, Micron
+AirPort: spairport_wireless_card_type_wifi (0x14E4, 0x4388), wl0: Jul 10 2026 02:04:28 version 23.50.20.2.41.51.209 FWID 01-b35f0cf5
+IO80211_driverkit-1566.5 "IO80211_driverkit-1566.5" Jul 31 2026 19:08:25
+AirPort: 
+Bluetooth: Version (null), 0 services, 0 devices, 0 incoming serial ports
+Network Service: Wi-Fi, AirPort, en0
+Network Service: Cato Networks VPN 2, VPN (com.catonetworks.mac.CatoClient), utun4
+Thunderbolt Bus: MacBook Pro, Apple Inc.
+Thunderbolt Bus: MacBook Pro, Apple Inc.
+Thunderbolt Bus: MacBook Pro, Apple Inc.
