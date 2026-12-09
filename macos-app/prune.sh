@@ -46,6 +46,18 @@ fi
 rm -rf "$APP"/Contents/Frameworks/Tcl.framework \
        "$APP"/Contents/Frameworks/Tk.framework 2>/dev/null || true
 
+echo "== completing stdlib C extensions (py2app misses new-Python modules) =="
+SRC_DYNLOAD=$(python3 -c 'import sysconfig; print(sysconfig.get_config_var("DESTSHARED"))' 2>/dev/null || true)
+DST_DYNLOAD=$(ls -d "$APP"/Contents/Resources/lib/python*/lib-dynload 2>/dev/null | head -1)
+if [ -n "$SRC_DYNLOAD" ] && [ -d "$SRC_DYNLOAD" ] && [ -n "$DST_DYNLOAD" ]; then
+  for f in "$SRC_DYNLOAD"/*.so; do
+    b=$(basename "$f")
+    [ -e "$DST_DYNLOAD/$b" ] || { cp "$f" "$DST_DYNLOAD/$b"; echo "added $b"; }
+  done
+else
+  echo "  skipped (src=$SRC_DYNLOAD dst=$DST_DYNLOAD)"
+fi
+
 echo "== size after pruning =="
 du -sh "$APP"
 du -sm "$APP"/Contents/Resources/lib/python*/[A-Za-z]* 2>/dev/null | sort -rn | head -12
